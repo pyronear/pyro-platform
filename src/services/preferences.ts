@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
-export const BASE_LAYERS = ['osm', 'ign', 'satellite', 'topo_ign'] as const;
+export const BASE_LAYERS = [
+  'osm',
+  'ign',
+  'satellite',
+  'topo_ign',
+  'ortho_ign',
+] as const;
 
 export type BaseLayerType = (typeof BASE_LAYERS)[number];
 

@@ -214,12 +214,14 @@
     "mapOsm": "OpenStreetMap",
     "mapIgn": "IGN (France)",
     "mapTopoIgn": "IGN Topo (France)",
+    "mapOrthoIgn": "IGN Aerial (France)",
     "mapSatellite": "Satellite",
     "enableAudioAlerts": "Enable Audio Alerts",
     "userGuide": "User guide"
   },
   "map": {
     "layerControl": "Map Layers",
+    "orthoPhotoDate": "Photo taken: {{date}}",
     "baseLayer": "Base Layer",
     "overlays": "Overlays",
     "dfciGrid": "DFCI Grid",

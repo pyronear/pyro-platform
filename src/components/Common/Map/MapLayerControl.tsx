@@ -1,6 +1,7 @@
 import CloseIcon from '@mui/icons-material/Close';
 import LayersIcon from '@mui/icons-material/Layers';
 import MapIcon from '@mui/icons-material/Map';
+import PhotoIcon from '@mui/icons-material/Photo';
 import SatelliteAltIcon from '@mui/icons-material/SatelliteAlt';
 import TerrainIcon from '@mui/icons-material/Terrain';
 import {
@@ -150,6 +151,12 @@ export const MapLayerControl = ({
                       />
                     </ToggleButton>
                   )}
+                  <ToggleButton value="ortho_ign">
+                    <LayerButton
+                      icon={<PhotoIcon fontSize="small" />}
+                      label={tPrefs('mapOrthoIgn')}
+                    />
+                  </ToggleButton>
                   <ToggleButton value="satellite">
                     <LayerButton
                       icon={<SatelliteAltIcon fontSize="small" />}
