@@ -2,6 +2,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import MapIcon from '@mui/icons-material/Map';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import PhotoIcon from '@mui/icons-material/Photo';
 import SatelliteAltIcon from '@mui/icons-material/SatelliteAlt';
 import TerrainIcon from '@mui/icons-material/Terrain';
 import {
@@ -94,6 +95,10 @@ export const PreferencesMenu: React.FC<PreferencesMenuProps> = ({
                   {t('preferences.mapTopoIgn')}
                 </ToggleButton>
               )}
+              <ToggleButton value="ortho_ign">
+                <PhotoIcon fontSize="small" sx={{ mr: 0.5 }} />
+                {t('preferences.mapOrthoIgn')}
+              </ToggleButton>
               <ToggleButton value="satellite">
                 <SatelliteAltIcon fontSize="small" sx={{ mr: 0.5 }} />
                 {t('preferences.mapSatellite')}

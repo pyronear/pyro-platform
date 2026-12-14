@@ -215,6 +215,7 @@
     "mapOsm": "OpenStreetMap",
     "mapIgn": "IGN (France)",
     "mapTopoIgn": "IGN Topo (France)",
+    "mapOrthoIgn": "IGN Luftbild (Frankreich)",
     "mapSatellite": "Satellit",
     "enableAudioAlerts": "Audio-Warnungen aktivieren",
     "userGuide": "Benutzerhandbuch"

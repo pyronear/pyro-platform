@@ -214,12 +214,14 @@
     "mapOsm": "OpenStreetMap",
     "mapIgn": "IGN (Francia)",
     "mapTopoIgn": "IGN Topo (Francia)",
+    "mapOrthoIgn": "Ortofoto IGN (Francia)",
     "mapSatellite": "Satélite",
     "enableAudioAlerts": "Activar el sonido de las alertas",
     "userGuide": "Guía del usuario"
   },
   "map": {
     "layerControl": "Capas",
+    "orthoPhotoDate": "Toma de vista: {{date}}",
     "baseLayer": "Capa base",
     "overlays": "Superposiciones",
     "dfciGrid": "Cuadrícula DFCI",

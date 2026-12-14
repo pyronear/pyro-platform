@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import { useMapLayers } from '@/utils/useMapLayers';
 
 import { MapLayerControl } from './MapLayerControl';
+import { OrthoPhotoDate } from './OrthoPhotoDate';
 
 interface CameraMapProps {
   children: React.ReactNode;
@@ -81,7 +82,7 @@ export const TemplateMap = ({
   setMapRef,
   showLayerControl = false,
 }: CameraMapProps) => {
-  const { baseTileConfig } = useMapLayers();
+  const { baseLayer, baseTileConfig } = useMapLayers();
 
   return (
     <MapContainer
@@ -102,6 +103,7 @@ export const TemplateMap = ({
         maxNativeZoom={baseTileConfig.maxNativeZoom}
       />
       <MapSizeInvalidator />
+      {baseLayer === 'ortho_ign' && <OrthoPhotoDate />}
 
       {children}
 

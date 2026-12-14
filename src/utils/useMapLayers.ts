@@ -45,6 +45,13 @@ const LAYER_CONFIGS: Record<BaseLayerType, TileLayerConfig> = {
       '&copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics',
     maxZoom: 19,
   },
+  // BD ORTHO (aerial photos), public endpoint, no key needed.
+  ortho_ign: {
+    url: 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    attribution: '&copy; <a href="https://www.ign.fr/">IGN</a> — BD ORTHO&reg;',
+    maxZoom: 20,
+    maxNativeZoom: 19,
+  },
   // SCAN 25 Touristique: only served up to zoom 16, deeper zooms upscale.
   // The url is built per-render from the configured key, see useMapLayers.
   topo_ign: {

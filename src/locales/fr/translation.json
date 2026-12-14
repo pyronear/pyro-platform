@@ -216,12 +216,14 @@
     "mapOsm": "OpenStreetMap",
     "mapIgn": "IGN (France)",
     "mapTopoIgn": "IGN Topo (France)",
+    "mapOrthoIgn": "Orthophoto IGN (France)",
     "mapSatellite": "Satellite",
     "enableAudioAlerts": "Activer le son des alertes",
     "userGuide": "Guide utilisateur"
   },
   "map": {
     "layerControl": "Couches",
+    "orthoPhotoDate": "Prise de vue : {{date}}",
     "baseLayer": "Fond de carte",
     "overlays": "Surcouches",
     "dfciGrid": "Carroyage DFCI",
