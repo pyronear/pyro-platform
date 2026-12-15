@@ -1,7 +1,7 @@
 // Source : https://github.com/bluenviron/mediamtx/blob/v1.15.0/internal/servers/webrtc/reader.js
 // Update : Add restartNb and add limit RETRY_NB_MAX
 // Update : separate constructor and start method
-// Update : reset the retry count once a track is received
+// Update : reset the retry count once the peer connection is connected
 /**
  * @callback OnError
  * @param {string} err - error.
@@ -631,6 +631,12 @@ export class MediaMTXWebRTCReader {
       return;
     }
 
+    if (this.pc.connectionState === 'connected') {
+      // Media flows again: a later cut gets the full number of retries.
+      // Not done on track, which fires before the connection succeeds
+      this.retryConnectNb = 0;
+    }
+
     // "closed" can arrive before "failed" and without
     // the close() method being called at all.
     // It happens when the other peer sends a termination
@@ -644,8 +650,6 @@ export class MediaMTXWebRTCReader {
   }
 
   #onTrack(evt) {
-    // Connected again: a later cut gets the full number of retries
-    this.retryConnectNb = 0;
     if (this.conf.onTrack !== undefined) {
       this.conf.onTrack(evt);
     }
