@@ -101,19 +101,12 @@ export const useMapLayers = () => {
     return LAYER_CONFIGS[preferences.map.baseLayer];
   }, [preferences.map.baseLayer]);
 
-  // updatePreferences merges shallowly: always pass the whole `map` object,
-  // or updating one field wipes the other.
   const updateBaseLayer = (baseLayer: BaseLayerType) => {
-    updatePreferences({ map: { ...preferences.map, baseLayer } });
+    updatePreferences({ map: { baseLayer } });
   };
 
   const updateOverlay = (overlay: keyof MapOverlays, enabled: boolean) => {
-    updatePreferences({
-      map: {
-        ...preferences.map,
-        overlays: { ...preferences.map.overlays, [overlay]: enabled },
-      },
-    });
+    updatePreferences({ map: { overlays: { [overlay]: enabled } } });
   };
 
   return {

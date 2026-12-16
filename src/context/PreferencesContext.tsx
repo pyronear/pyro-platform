@@ -13,9 +13,15 @@ export interface UserPreferences {
   };
 }
 
+type DeepPartial<T> = T extends object
+  ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : T;
+
+export type PreferencesUpdate = DeepPartial<UserPreferences>;
+
 interface PreferencesContextType {
   preferences: UserPreferences;
-  updatePreferences: (partial: Partial<UserPreferences>) => void;
+  updatePreferences: (partial: PreferencesUpdate) => void;
   resetPreferences: () => void;
 }
 
