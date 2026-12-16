@@ -4,17 +4,20 @@ import { Box, IconButton, Paper, Stack, Typography } from '@mui/material';
 import L from 'leaflet';
 import { useEffect, useRef, useState } from 'react';
 
+import { useIsMobile } from '@/utils/useIsMobile';
 import { BD_FORET_LEGEND_URL } from '@/utils/useMapLayers';
 import { useTranslationPrefix } from '@/utils/useTranslationPrefix';
 
 /**
- * Floating legend for the BD Forêt overlay, shown in the bottom-left corner of
- * the map while the overlay is on. It stays visible when the layer control is
- * closed, and can be collapsed to its title bar.
+ * Floating legend for the BD Forêt overlay, shown below the zoom buttons while
+ * the overlay is on (the bottom of the map is covered by the camera drawer on
+ * mobile). It stays visible when the layer control is closed, and can be
+ * collapsed to its title bar; it starts collapsed on mobile.
  */
 export const BdForetLegend = () => {
   const { t } = useTranslationPrefix('map');
-  const [open, setOpen] = useState(true);
+  const isMobile = useIsMobile();
+  const [open, setOpen] = useState(!isMobile);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Scrolling or clicking the legend must not zoom or pan the map underneath.
@@ -30,12 +33,12 @@ export const BdForetLegend = () => {
       elevation={3}
       sx={{
         position: 'absolute',
-        bottom: 10,
+        top: 84,
         left: 10,
         zIndex: 1000,
         width: 250,
         maxWidth: 'calc(100% - 20px)',
-        maxHeight: 'calc(100% - 80px)',
+        maxHeight: 'calc(100% - 94px)',
         display: 'flex',
         flexDirection: 'column',
         backgroundColor: 'white',
@@ -58,9 +61,9 @@ export const BdForetLegend = () => {
           aria-expanded={open}
         >
           {open ? (
-            <ExpandMoreIcon fontSize="small" />
-          ) : (
             <ExpandLessIcon fontSize="small" />
+          ) : (
+            <ExpandMoreIcon fontSize="small" />
           )}
         </IconButton>
       </Stack>

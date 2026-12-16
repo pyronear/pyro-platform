@@ -79,7 +79,6 @@ export const BD_FORET_LAYER_CONFIG: TileLayerConfig = {
   url: 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=LANDCOVER.FORESTINVENTORY.V2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM_6_16&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
   attribution:
     '&copy; <a href="https://www.ign.fr/">IGN</a> / Géoplateforme — BD Forêt&reg; V2 (2006–2019)',
-  maxZoom: 19,
   minNativeZoom: 6,
   maxNativeZoom: 16,
   bounds: [

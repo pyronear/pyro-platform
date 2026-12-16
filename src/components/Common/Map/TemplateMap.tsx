@@ -95,7 +95,10 @@ export const TemplateMap = ({
         } // give map ref to parent component
       }
     >
+      {/* maxZoom is only read when the layer is created: the key recreates it
+        when the base layer changes, so the map's zoom limit follows. */}
       <TileLayer
+        key={baseTileConfig.maxZoom}
         attribution={baseTileConfig.attribution}
         url={baseTileConfig.url}
         maxZoom={baseTileConfig.maxZoom}
