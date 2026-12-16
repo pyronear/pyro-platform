@@ -24,9 +24,6 @@ import {
 } from '@/utils/useMapLayers';
 import { useTranslationPrefix } from '@/utils/useTranslationPrefix';
 
-import { DfciGridOverlay } from './DfciGridOverlay';
-import { OnfForestOverlay } from './OnfForestOverlay';
-
 interface LayerButtonProps {
   icon: React.ReactNode;
   label: string;
@@ -45,19 +42,22 @@ const LayerButton = ({ icon, label }: LayerButtonProps) => (
   </Stack>
 );
 
+export type LayerControlButtonSize = 'small' | 'medium';
+
 interface MapLayerControlProps {
   showDfciToggle?: boolean;
+  buttonSize?: LayerControlButtonSize;
 }
 
 export const MapLayerControl = ({
   showDfciToggle = true,
+  buttonSize = 'small',
 }: MapLayerControlProps) => {
   const { t } = useTranslationPrefix('map');
   const { t: tPrefs } = useTranslationPrefix('preferences');
-  const { baseLayer, updateBaseLayer } = useMapLayers();
+  const { baseLayer, updateBaseLayer, overlays, updateOverlay } =
+    useMapLayers();
   const [expanded, setExpanded] = useState(false);
-  const [dfciEnabled, setDfciEnabled] = useState(false);
-  const [onfForestEnabled, setOnfForestEnabled] = useState(false);
   const topoIgnAvailable = isTopoIgnAvailable();
 
   const handleBaseLayerChange = (
@@ -70,139 +70,146 @@ export const MapLayerControl = ({
   };
 
   return (
-    <>
-      <DfciGridOverlay visible={dfciEnabled} />
-      <OnfForestOverlay visible={onfForestEnabled} />
+    <Box
+      sx={{
+        position: 'absolute',
+        top: 10,
+        right: 50,
+        zIndex: 1000,
+        // Keep the panel within the map's height and let it scroll on small
+        // maps (e.g. the alert mini-map).
+        maxHeight: 'calc(100% - 20px)',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      {!expanded ? (
+        <IconButton
+          onClick={() => setExpanded(true)}
+          aria-label={t('layerControl')}
+          sx={{
+            // small: same size as the fullscreen button next to it
+            p: buttonSize === 'small' ? 0.5 : 1,
+            color: 'black',
+            backgroundColor: 'white',
+            borderRadius: 1,
+            boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+            '&:hover': {
+              backgroundColor: 'white',
+            },
+          }}
+        >
+          <LayersIcon />
+        </IconButton>
+      ) : (
+        <Paper
+          elevation={3}
+          sx={{
+            p: 2,
+            minWidth: 220,
+            minHeight: 0,
+            overflowY: 'auto',
+            backgroundColor: 'white',
+          }}
+        >
+          <Stack spacing={2}>
+            <Stack
+              direction="row"
+              justifyContent="space-between"
+              alignItems="center"
+            >
+              <Typography variant="h4">{t('layerControl')}</Typography>
+              <IconButton size="small" onClick={() => setExpanded(false)}>
+                <CloseIcon fontSize="small" />
+              </IconButton>
+            </Stack>
 
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 10,
-          right: 50,
-          zIndex: 1000,
-        }}
-      >
-        {!expanded ? (
-          <IconButton
-            onClick={() => setExpanded(true)}
-            aria-label={t('layerControl')}
-            sx={{
-              backgroundColor: 'white',
-              borderRadius: 1,
-              boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
-              '&:hover': {
-                backgroundColor: 'white',
-              },
-            }}
-          >
-            <LayersIcon />
-          </IconButton>
-        ) : (
-          <Paper
-            elevation={3}
-            sx={{
-              p: 2,
-              minWidth: 220,
-              backgroundColor: 'white',
-            }}
-          >
-            <Stack spacing={2}>
-              <Stack
-                direction="row"
-                justifyContent="space-between"
-                alignItems="center"
+            <Stack spacing={1}>
+              <Typography variant="caption" color="text.secondary">
+                {t('baseLayer')}
+              </Typography>
+              <ToggleButtonGroup
+                value={baseLayer}
+                exclusive
+                onChange={handleBaseLayerChange}
+                orientation="vertical"
+                fullWidth
+                size="small"
               >
-                <Typography variant="h4">{t('layerControl')}</Typography>
-                <IconButton size="small" onClick={() => setExpanded(false)}>
-                  <CloseIcon fontSize="small" />
-                </IconButton>
-              </Stack>
-
-              <Stack spacing={1}>
-                <Typography variant="caption" color="text.secondary">
-                  {t('baseLayer')}
-                </Typography>
-                <ToggleButtonGroup
-                  value={baseLayer}
-                  exclusive
-                  onChange={handleBaseLayerChange}
-                  orientation="vertical"
-                  fullWidth
-                  size="small"
-                >
-                  <ToggleButton value="osm">
-                    <LayerButton
-                      icon={<MapIcon fontSize="small" />}
-                      label={tPrefs('mapOsm')}
-                    />
-                  </ToggleButton>
-                  <ToggleButton value="ign">
+                <ToggleButton value="osm">
+                  <LayerButton
+                    icon={<MapIcon fontSize="small" />}
+                    label={tPrefs('mapOsm')}
+                  />
+                </ToggleButton>
+                <ToggleButton value="ign">
+                  <LayerButton
+                    icon={<TerrainIcon fontSize="small" />}
+                    label={tPrefs('mapIgn')}
+                  />
+                </ToggleButton>
+                {topoIgnAvailable && (
+                  <ToggleButton value="topo_ign">
                     <LayerButton
                       icon={<TerrainIcon fontSize="small" />}
-                      label={tPrefs('mapIgn')}
+                      label={tPrefs('mapTopoIgn')}
                     />
                   </ToggleButton>
-                  {topoIgnAvailable && (
-                    <ToggleButton value="topo_ign">
-                      <LayerButton
-                        icon={<TerrainIcon fontSize="small" />}
-                        label={tPrefs('mapTopoIgn')}
-                      />
-                    </ToggleButton>
-                  )}
-                  <ToggleButton value="satellite">
-                    <LayerButton
-                      icon={<SatelliteAltIcon fontSize="small" />}
-                      label={tPrefs('mapSatellite')}
-                    />
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              </Stack>
-
-              {showDfciToggle && (
-                <>
-                  <Divider />
-                  <Stack spacing={1} useFlexGap>
-                    <Typography variant="caption" color="text.secondary">
-                      {t('overlays')}
-                    </Typography>
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          checked={dfciEnabled}
-                          onChange={(e) => setDfciEnabled(e.target.checked)}
-                          size="small"
-                        />
-                      }
-                      label={
-                        <Typography sx={{ m: 0 }} variant="body2">
-                          {t('dfciGrid')}
-                        </Typography>
-                      }
-                    />
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          checked={onfForestEnabled}
-                          onChange={(e) =>
-                            setOnfForestEnabled(e.target.checked)
-                          }
-                          size="small"
-                        />
-                      }
-                      label={
-                        <Typography sx={{ m: 0 }} variant="body2">
-                          {t('onfForest')}
-                        </Typography>
-                      }
-                    />
-                  </Stack>
-                </>
-              )}
+                )}
+                <ToggleButton value="satellite">
+                  <LayerButton
+                    icon={<SatelliteAltIcon fontSize="small" />}
+                    label={tPrefs('mapSatellite')}
+                  />
+                </ToggleButton>
+              </ToggleButtonGroup>
             </Stack>
-          </Paper>
-        )}
-      </Box>
-    </>
+
+            {showDfciToggle && (
+              <>
+                <Divider />
+                <Stack spacing={1} useFlexGap>
+                  <Typography variant="caption" color="text.secondary">
+                    {t('overlays')}
+                  </Typography>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={overlays.dfci}
+                        onChange={(e) =>
+                          updateOverlay('dfci', e.target.checked)
+                        }
+                        size="small"
+                      />
+                    }
+                    label={
+                      <Typography sx={{ m: 0 }} variant="body2">
+                        {t('dfciGrid')}
+                      </Typography>
+                    }
+                  />
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={overlays.onfForest}
+                        onChange={(e) =>
+                          updateOverlay('onfForest', e.target.checked)
+                        }
+                        size="small"
+                      />
+                    }
+                    label={
+                      <Typography sx={{ m: 0 }} variant="body2">
+                        {t('onfForest')}
+                      </Typography>
+                    }
+                  />
+                </Stack>
+              </>
+            )}
+          </Stack>
+        </Paper>
+      )}
+    </Box>
   );
 };
