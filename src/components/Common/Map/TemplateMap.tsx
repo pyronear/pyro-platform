@@ -1,13 +1,16 @@
+import { Box } from '@mui/material';
 import L, { Map as LeafletMap } from 'leaflet';
 import { useEffect } from 'react';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 
 import { useMapLayers } from '@/utils/useMapLayers';
 
+import { DfciGridOverlay } from './DfciGridOverlay';
 import {
   type LayerControlButtonSize,
   MapLayerControl,
 } from './MapLayerControl';
+import { OnfForestOverlay } from './OnfForestOverlay';
 
 interface CameraMapProps {
   children: React.ReactNode;
@@ -86,34 +89,44 @@ export const TemplateMap = ({
   showLayerControl = false,
   layerControlButtonSize,
 }: CameraMapProps) => {
-  const { baseTileConfig } = useMapLayers();
+  const { baseTileConfig, overlays } = useMapLayers();
 
   return (
-    <MapContainer
-      bounds={bounds}
-      key={bounds.toBBoxString()}
-      boundsOptions={{ padding: [20, 20] }}
-      style={{ height, width: '100%', borderRadius: 4, minHeight }}
-      ref={
-        (m: LeafletMap) => {
-          if (setMapRef) setMapRef(m);
-        } // give map ref to parent component
-      }
-    >
-      <TileLayer
-        attribution={baseTileConfig.attribution}
-        url={baseTileConfig.url}
-        maxZoom={baseTileConfig.maxZoom}
-        maxNativeZoom={baseTileConfig.maxNativeZoom}
-      />
-      <MapSizeInvalidator />
+    <Box sx={{ position: 'relative', height, minHeight, width: '100%' }}>
+      <MapContainer
+        bounds={bounds}
+        key={bounds.toBBoxString()}
+        boundsOptions={{ padding: [20, 20] }}
+        style={{ height: '100%', width: '100%', borderRadius: 4, minHeight }}
+        ref={
+          (m: LeafletMap) => {
+            if (setMapRef) setMapRef(m);
+          } // give map ref to parent component
+        }
+      >
+        <TileLayer
+          attribution={baseTileConfig.attribution}
+          url={baseTileConfig.url}
+          maxZoom={baseTileConfig.maxZoom}
+          maxNativeZoom={baseTileConfig.maxNativeZoom}
+        />
+        <MapSizeInvalidator />
 
-      {children}
+        {children}
 
+        {showLayerControl && (
+          <>
+            <DfciGridOverlay visible={overlays.dfci} />
+            <OnfForestOverlay visible={overlays.onfForest} />
+          </>
+        )}
+      </MapContainer>
+      {/* Outside MapContainer, so that scrolling or dragging the panel doesn't
+        zoom or pan the map. */}
       {showLayerControl && (
         <MapLayerControl buttonSize={layerControlButtonSize} />
       )}
-    </MapContainer>
+    </Box>
   );
 };
 
