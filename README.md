@@ -1,4 +1,4 @@
-# New pyronear platform
+# Pyronear platform
 
 ## Global description of the project
 

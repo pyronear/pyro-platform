@@ -3,6 +3,7 @@ import { type ReactNode } from 'react';
 
 import i18n from '@/i18n';
 import {
+  DEFAULT_MAP_OVERLAYS,
   getUserPreferences,
   setUserPreferences,
   type UserPreferencesDto,
@@ -19,6 +20,7 @@ const DEFAULT_PREFERENCES = {
   language: 'en',
   map: {
     baseLayer: 'osm',
+    overlays: DEFAULT_MAP_OVERLAYS,
   },
   audio: {
     alertsEnabled: false,
@@ -47,7 +49,10 @@ describe('PreferencesProvider', () => {
       const storedPrefs = {
         ...DEFAULT_PREFERENCES,
         language: 'fr' as const,
-        map: { baseLayer: 'satellite' as const },
+        map: {
+          baseLayer: 'satellite' as const,
+          overlays: DEFAULT_MAP_OVERLAYS,
+        },
       } as UserPreferencesDto;
       setUserPreferences(storedPrefs);
 
@@ -130,6 +135,37 @@ describe('PreferencesProvider', () => {
 
       expect(result.current.preferences.language).toBe(DEFAULT_LANGUAGE);
       expect(result.current.preferences.map.baseLayer).toBe('satellite');
+    });
+
+    it('should only change the given nested key', () => {
+      const { result } = renderHook(() => usePreferences(), { wrapper });
+
+      act(() => {
+        result.current.updatePreferences({ map: { baseLayer: 'ign' } });
+      });
+      act(() => {
+        result.current.updatePreferences({ map: { overlays: { dfci: true } } });
+      });
+
+      const expectedMap = {
+        baseLayer: 'ign',
+        overlays: { dfci: true, onfForest: false, bdForet: false },
+      };
+      expect(result.current.preferences.map).toEqual(expectedMap);
+      expect(getUserPreferences()?.map).toEqual(expectedMap);
+    });
+
+    it('should not leak updates into the defaults restored by a reset', () => {
+      const { result } = renderHook(() => usePreferences(), { wrapper });
+
+      act(() => {
+        result.current.updatePreferences({ map: { overlays: { dfci: true } } });
+      });
+      act(() => {
+        result.current.resetPreferences();
+      });
+
+      expect(result.current.preferences.map.overlays.dfci).toBe(false);
     });
   });
 

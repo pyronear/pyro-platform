@@ -2,9 +2,9 @@ import { useMemo } from 'react';
 
 import { usePreferences } from '@/context/usePreferences';
 import appConfig from '@/services/appConfig';
-import type { BaseLayerType } from '@/services/preferences';
+import type { BaseLayerType, MapOverlays } from '@/services/preferences';
 
-export type { BaseLayerType };
+export type { BaseLayerType, MapOverlays };
 
 export interface TileLayerConfig {
   url: string;
@@ -126,13 +126,19 @@ export const useMapLayers = () => {
     return LAYER_CONFIGS[preferences.map.baseLayer];
   }, [preferences.map.baseLayer]);
 
-  const updateBaseLayer = (layer: BaseLayerType) => {
-    updatePreferences({ map: { baseLayer: layer } });
+  const updateBaseLayer = (baseLayer: BaseLayerType) => {
+    updatePreferences({ map: { baseLayer } });
+  };
+
+  const updateOverlay = (overlay: keyof MapOverlays, enabled: boolean) => {
+    updatePreferences({ map: { overlays: { [overlay]: enabled } } });
   };
 
   return {
     baseLayer: preferences.map.baseLayer,
     baseTileConfig,
     updateBaseLayer,
+    overlays: preferences.map.overlays,
+    updateOverlay,
   };
 };

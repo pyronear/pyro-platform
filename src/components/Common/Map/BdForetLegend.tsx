@@ -1,8 +1,7 @@
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Box, IconButton, Paper, Stack, Typography } from '@mui/material';
-import L from 'leaflet';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { useIsMobile } from '@/utils/useIsMobile';
 import { BD_FORET_LEGEND_URL } from '@/utils/useMapLayers';
@@ -18,31 +17,23 @@ export const BdForetLegend = () => {
   const { t } = useTranslationPrefix('map');
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(!isMobile);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Scrolling or clicking the legend must not zoom or pan the map underneath.
-  useEffect(() => {
-    if (!containerRef.current) return;
-    L.DomEvent.disableScrollPropagation(containerRef.current);
-    L.DomEvent.disableClickPropagation(containerRef.current);
-  }, []);
 
   return (
     <Paper
-      ref={containerRef}
       elevation={3}
       sx={{
         position: 'absolute',
         top: 84,
         left: 10,
-        zIndex: 1000,
+        // Just below the layer control (1000): on narrow screens the two overlap
+        // and the open control must stay on top.
+        zIndex: 999,
         width: 250,
         maxWidth: 'calc(100% - 20px)',
         maxHeight: 'calc(100% - 94px)',
         display: 'flex',
         flexDirection: 'column',
         backgroundColor: 'white',
-        cursor: 'default',
       }}
     >
       <Stack

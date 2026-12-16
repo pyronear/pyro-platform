@@ -1,10 +1,18 @@
+import { Box } from '@mui/material';
 import L, { Map as LeafletMap } from 'leaflet';
 import { useEffect } from 'react';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 
 import { useMapLayers } from '@/utils/useMapLayers';
 
-import { MapLayerControl } from './MapLayerControl';
+import { BdForetLegend } from './BdForetLegend';
+import { BdForetOverlay } from './BdForetOverlay';
+import { DfciGridOverlay } from './DfciGridOverlay';
+import {
+  type LayerControlButtonSize,
+  MapLayerControl,
+} from './MapLayerControl';
+import { OnfForestOverlay } from './OnfForestOverlay';
 
 interface CameraMapProps {
   children: React.ReactNode;
@@ -13,6 +21,7 @@ interface CameraMapProps {
   minHeight?: string;
   setMapRef?: (map: LeafletMap) => void;
   showLayerControl?: boolean;
+  layerControlButtonSize?: LayerControlButtonSize;
 }
 
 // Leaflet computes the map size only when its container mounts. If the container
@@ -80,36 +89,53 @@ export const TemplateMap = ({
   bounds,
   setMapRef,
   showLayerControl = false,
+  layerControlButtonSize,
 }: CameraMapProps) => {
-  const { baseTileConfig } = useMapLayers();
+  const { baseTileConfig, overlays } = useMapLayers();
 
   return (
-    <MapContainer
-      bounds={bounds}
-      key={bounds.toBBoxString()}
-      boundsOptions={{ padding: [20, 20] }}
-      style={{ height, width: '100%', borderRadius: 4, minHeight }}
-      ref={
-        (m: LeafletMap) => {
-          if (setMapRef) setMapRef(m);
-        } // give map ref to parent component
-      }
-    >
-      {/* maxZoom is only read when the layer is created: the key recreates it
-        when the base layer changes, so the map's zoom limit follows. */}
-      <TileLayer
-        key={baseTileConfig.maxZoom}
-        attribution={baseTileConfig.attribution}
-        url={baseTileConfig.url}
-        maxZoom={baseTileConfig.maxZoom}
-        maxNativeZoom={baseTileConfig.maxNativeZoom}
-      />
-      <MapSizeInvalidator />
+    <Box sx={{ position: 'relative', height, minHeight, width: '100%' }}>
+      <MapContainer
+        bounds={bounds}
+        key={bounds.toBBoxString()}
+        boundsOptions={{ padding: [20, 20] }}
+        style={{ height: '100%', width: '100%', borderRadius: 4, minHeight }}
+        ref={
+          (m: LeafletMap) => {
+            if (setMapRef) setMapRef(m);
+          } // give map ref to parent component
+        }
+      >
+        {/* maxZoom is only read when the layer is created: the key recreates it
+          when the base layer changes, so the map's zoom limit follows. */}
+        <TileLayer
+          key={baseTileConfig.maxZoom}
+          attribution={baseTileConfig.attribution}
+          url={baseTileConfig.url}
+          maxZoom={baseTileConfig.maxZoom}
+          maxNativeZoom={baseTileConfig.maxNativeZoom}
+        />
+        <MapSizeInvalidator />
 
-      {children}
+        {children}
 
-      {showLayerControl && <MapLayerControl />}
-    </MapContainer>
+        {showLayerControl && (
+          <>
+            <DfciGridOverlay visible={overlays.dfci} />
+            <OnfForestOverlay visible={overlays.onfForest} />
+            <BdForetOverlay visible={overlays.bdForet} />
+          </>
+        )}
+      </MapContainer>
+      {/* Outside MapContainer, so that scrolling or dragging the panels doesn't
+        zoom or pan the map. */}
+      {showLayerControl && (
+        <>
+          <MapLayerControl buttonSize={layerControlButtonSize} />
+          {overlays.bdForet && <BdForetLegend />}
+        </>
+      )}
+    </Box>
   );
 };
 
