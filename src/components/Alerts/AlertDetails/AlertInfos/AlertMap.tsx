@@ -95,7 +95,11 @@ const AlertMap = ({ alert, selectedSequenceId, height = '100%' }: AlertMap) => {
           : { position: 'relative', height, width: '100%' }
       }
     >
-      <TemplateMap bounds={bounds} showLayerControl>
+      <TemplateMap
+        bounds={bounds}
+        showLayerControl
+        layerControlButtonSize={fullScreen ? 'medium' : 'small'}
+      >
         {sequencesWithPolygons.map((sequence) => (
           <Fragment key={sequence.id}>
             <SequencePolygon

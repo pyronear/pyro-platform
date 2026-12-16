@@ -4,7 +4,10 @@ import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 
 import { useMapLayers } from '@/utils/useMapLayers';
 
-import { MapLayerControl } from './MapLayerControl';
+import {
+  type LayerControlButtonSize,
+  MapLayerControl,
+} from './MapLayerControl';
 
 interface CameraMapProps {
   children: React.ReactNode;
@@ -13,6 +16,7 @@ interface CameraMapProps {
   minHeight?: string;
   setMapRef?: (map: LeafletMap) => void;
   showLayerControl?: boolean;
+  layerControlButtonSize?: LayerControlButtonSize;
 }
 
 // Leaflet computes the map size only when its container mounts. If the container
@@ -80,6 +84,7 @@ export const TemplateMap = ({
   bounds,
   setMapRef,
   showLayerControl = false,
+  layerControlButtonSize,
 }: CameraMapProps) => {
   const { baseTileConfig } = useMapLayers();
 
@@ -105,7 +110,9 @@ export const TemplateMap = ({
 
       {children}
 
-      {showLayerControl && <MapLayerControl />}
+      {showLayerControl && (
+        <MapLayerControl buttonSize={layerControlButtonSize} />
+      )}
     </MapContainer>
   );
 };

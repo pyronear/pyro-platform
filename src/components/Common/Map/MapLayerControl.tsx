@@ -46,12 +46,16 @@ const LayerButton = ({ icon, label }: LayerButtonProps) => (
   </Stack>
 );
 
+export type LayerControlButtonSize = 'small' | 'medium';
+
 interface MapLayerControlProps {
   showDfciToggle?: boolean;
+  buttonSize?: LayerControlButtonSize;
 }
 
 export const MapLayerControl = ({
   showDfciToggle = true,
+  buttonSize = 'small',
 }: MapLayerControlProps) => {
   const { t } = useTranslationPrefix('map');
   const { t: tPrefs } = useTranslationPrefix('preferences');
@@ -103,6 +107,9 @@ export const MapLayerControl = ({
             onClick={() => setExpanded(true)}
             aria-label={t('layerControl')}
             sx={{
+              // small: same size as the fullscreen button next to it
+              p: buttonSize === 'small' ? 0.5 : 1,
+              color: 'black',
               backgroundColor: 'white',
               borderRadius: 1,
               boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
