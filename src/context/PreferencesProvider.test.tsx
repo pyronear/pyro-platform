@@ -149,7 +149,7 @@ describe('PreferencesProvider', () => {
 
       const expectedMap = {
         baseLayer: 'ign',
-        overlays: { dfci: true, onfForest: false },
+        overlays: { dfci: true, onfForest: false, bdForet: false },
       };
       expect(result.current.preferences.map).toEqual(expectedMap);
       expect(getUserPreferences()?.map).toEqual(expectedMap);

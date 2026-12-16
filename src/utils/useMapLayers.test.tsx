@@ -26,10 +26,15 @@ describe('useMapLayers', () => {
       result.current.updateOverlay('dfci', true);
     });
 
-    expect(result.current.overlays).toEqual({ dfci: true, onfForest: false });
+    expect(result.current.overlays).toEqual({
+      dfci: true,
+      onfForest: false,
+      bdForet: false,
+    });
     expect(getUserPreferences()?.map.overlays).toEqual({
       dfci: true,
       onfForest: false,
+      bdForet: false,
     });
   });
 
@@ -61,6 +66,10 @@ describe('useMapLayers', () => {
     });
 
     expect(result.current.baseLayer).toBe('ign');
-    expect(result.current.overlays).toEqual({ dfci: true, onfForest: true });
+    expect(result.current.overlays).toEqual({
+      dfci: true,
+      onfForest: true,
+      bdForet: false,
+    });
   });
 });

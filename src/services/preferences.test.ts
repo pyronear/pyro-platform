@@ -113,6 +113,26 @@ describe('preferences utilities', () => {
         audio: { alertsEnabled: true },
       });
     });
+
+    it('should load overlays stored before the BD Forêt overlay existed', () => {
+      localStorage.setItem(
+        'user_preferences',
+        JSON.stringify({
+          language: 'fr',
+          map: {
+            baseLayer: 'satellite',
+            overlays: { dfci: true, onfForest: false },
+          },
+          audio: { alertsEnabled: true },
+        })
+      );
+
+      expect(getUserPreferences()?.map.overlays).toEqual({
+        dfci: true,
+        onfForest: false,
+        bdForet: false,
+      });
+    });
   });
 
   describe('clearUserPreferences', () => {

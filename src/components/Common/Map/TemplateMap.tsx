@@ -5,6 +5,8 @@ import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 
 import { useMapLayers } from '@/utils/useMapLayers';
 
+import { BdForetLegend } from './BdForetLegend';
+import { BdForetOverlay } from './BdForetOverlay';
 import { DfciGridOverlay } from './DfciGridOverlay';
 import {
   type LayerControlButtonSize,
@@ -104,7 +106,10 @@ export const TemplateMap = ({
           } // give map ref to parent component
         }
       >
+        {/* maxZoom is only read when the layer is created: the key recreates it
+          when the base layer changes, so the map's zoom limit follows. */}
         <TileLayer
+          key={baseTileConfig.maxZoom}
           attribution={baseTileConfig.attribution}
           url={baseTileConfig.url}
           maxZoom={baseTileConfig.maxZoom}
@@ -118,13 +123,17 @@ export const TemplateMap = ({
           <>
             <DfciGridOverlay visible={overlays.dfci} />
             <OnfForestOverlay visible={overlays.onfForest} />
+            <BdForetOverlay visible={overlays.bdForet} />
           </>
         )}
       </MapContainer>
-      {/* Outside MapContainer, so that scrolling or dragging the panel doesn't
+      {/* Outside MapContainer, so that scrolling or dragging the panels doesn't
         zoom or pan the map. */}
       {showLayerControl && (
-        <MapLayerControl buttonSize={layerControlButtonSize} />
+        <>
+          <MapLayerControl buttonSize={layerControlButtonSize} />
+          {overlays.bdForet && <BdForetLegend />}
+        </>
       )}
     </Box>
   );
