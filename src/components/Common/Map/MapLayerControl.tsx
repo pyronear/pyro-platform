@@ -204,6 +204,22 @@ export const MapLayerControl = ({
                       </Typography>
                     }
                   />
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={overlays.bdForet}
+                        onChange={(e) =>
+                          updateOverlay('bdForet', e.target.checked)
+                        }
+                        size="small"
+                      />
+                    }
+                    label={
+                      <Typography sx={{ m: 0 }} variant="body2">
+                        {t('bdForest')}
+                      </Typography>
+                    }
+                  />
                 </Stack>
               </>
             )}

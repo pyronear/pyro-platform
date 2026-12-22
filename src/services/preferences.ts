@@ -7,6 +7,8 @@ export type BaseLayerType = (typeof BASE_LAYERS)[number];
 const MapOverlaysSchema = z.object({
   dfci: z.boolean(),
   onfForest: z.boolean(),
+  // Added after the two others: overlays stored without it must still load.
+  bdForet: z.boolean().default(false),
 });
 
 export type MapOverlays = z.infer<typeof MapOverlaysSchema>;
@@ -14,6 +16,7 @@ export type MapOverlays = z.infer<typeof MapOverlaysSchema>;
 export const DEFAULT_MAP_OVERLAYS: MapOverlays = {
   dfci: false,
   onfForest: false,
+  bdForet: false,
 };
 
 export const UserPreferencesSchema = z.object({
