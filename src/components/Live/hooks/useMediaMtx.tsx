@@ -3,6 +3,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -32,6 +33,12 @@ export const useMediaMtx = ({
   isStreamingTimeout,
 }: StreamVideoProps) => {
   const [state, setState] = useState<number>(INITIAL_STATE);
+  // Read through a ref: as a dependency of the reader below, each change of
+  // the timeout would close the connection and open a new one
+  const isStreamingTimeoutRef = useRef(isStreamingTimeout);
+  useEffect(() => {
+    isStreamingTimeoutRef.current = isStreamingTimeout;
+  }, [isStreamingTimeout]);
 
   const reader = useMemo(() => {
     if (urlStreaming) {
@@ -40,11 +47,16 @@ export const useMediaMtx = ({
         onError: (err: string) => {
           console.log(err);
           setState((oldValue) => {
-            // Set to error state only if the video is initialized
-            if (oldValue === StateStreaming.IN_CREATION) {
-              return StateStreaming.IN_CREATION;
+            // Set to error state only if the video is initialized.
+            // FAILED is kept: the reader reports its last error right after
+            // giving up, and the relaunch button must stay
+            if (
+              oldValue === StateStreaming.IN_CREATION ||
+              oldValue === StateStreaming.FAILED
+            ) {
+              return oldValue;
             } else {
-              return isStreamingTimeout
+              return isStreamingTimeoutRef.current
                 ? StateStreaming.FAILED
                 : StateStreaming.TEMPORARY_ERROR;
             }
@@ -65,7 +77,7 @@ export const useMediaMtx = ({
     } else {
       return null;
     }
-  }, [isStreamingTimeout, refVideo, urlStreaming]);
+  }, [refVideo, urlStreaming]);
 
   const restart = useCallback(() => {
     setState(INITIAL_STATE);
