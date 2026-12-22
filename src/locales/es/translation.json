@@ -160,6 +160,12 @@
       "detectionImageAlt": "Detección",
       "deleting": "Eliminando...",
       "adding": "Agregando..."
+    },
+    "maskSuggestion": {
+      "title": "¿Ocultar esta zona?",
+      "message": "¿Este humo aparece a menudo? Oculte esta zona para no recibir más alertas por él.",
+      "laterButton": "Más tarde",
+      "addMaskButton": "Agregar una máscara"
     }
   },
   "history": {
