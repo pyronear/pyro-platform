@@ -20,7 +20,7 @@ export const DEFAULT_MAP_OVERLAYS: MapOverlays = {
 };
 
 export const UserPreferencesSchema = z.object({
-  language: z.enum(['en', 'es', 'fr']),
+  language: z.enum(['en', 'es', 'fr', 'de', 'it']),
   map: z.object({
     baseLayer: z.enum(BASE_LAYERS),
     // Preferences stored before overlays existed have no `overlays` key: they
