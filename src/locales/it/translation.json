@@ -45,24 +45,24 @@
     "drawerResizeLabel": "Ridimensiona elenco telecamere",
     "occlusionMask": {
       "title": "Gestisci maschere di occlusione per {{cameraName}}",
-      "selectPose": "Seleziona posizione",
+      "selectPose": "Seleziona preset",
       "masksCount_one": "{{count}} maschera",
       "masksCount_other": "{{count}} maschere",
-      "noMasks": "Nessuna maschera per questa posizione",
-      "noPoses": "Nessuna posizione disponibile per questa telecamera",
-      "noImage": "Nessuna immagine disponibile per questa posizione",
-      "infoText": "Le maschere di occlusione nascondono le zone che generano falsi allarmi ricorrenti. Clicca su una zona rossa per eliminarla.",
+      "noMasks": "Nessuna maschera per questo preset",
+      "noPoses": "Nessun preset disponibile per questa telecamera",
+      "noImage": "Nessuna immagine disponibile per questo preset",
+      "infoText": "Le maschere di occlusione nascondono le zone che generano falsi positivi ricorrenti. Clicca su una zona rossa per eliminarla.",
       "deleteAllButton": "Elimina tutte le maschere",
       "deleteHint": "Clicca su una maschera per eliminarla",
       "deleteSingleTitle": "Eliminare questa maschera di occlusione?",
-      "deleteSingleMessage": "Questa azione rimuoverà definitivamente la maschera selezionata per la posizione corrente.",
+      "deleteSingleMessage": "Questa azione rimuoverà definitivamente la maschera selezionata per il preset corrente.",
       "deleteAllTitle": "Eliminare tutte le maschere di occlusione?",
-      "deleteAllMessage": "Questa azione rimuoverà definitivamente tutte le maschere della posizione selezionata.",
+      "deleteAllMessage": "Questa azione rimuoverà definitivamente tutte le maschere del preset selezionato.",
       "confirmDeleteButton": "Elimina",
       "cancelButton": "Annulla",
       "closeButton": "Chiudi",
       "loading": "Caricamento...",
-      "poseImageAlt": "Immagine della posizione"
+      "poseImageAlt": "Immagine del preset"
     }
   },
   "alerts": {
@@ -138,13 +138,13 @@
       "buttonValidateModal": "Conferma",
       "titleRadioButtonsModal": "Classificazione",
       "modalMessage": {
-        "lastSequence": "Una volta registrata la classificazione, l'allarme viene confermato automaticamente.",
-        "multipleSequences": "Devi ancora classificare %s rilevamenti per confermare completamente l'allarme."
+        "lastSequence": "Una volta registrata la classificazione, l'allarme viene contrassegnato automaticamente come gestito.",
+        "multipleSequences": "Devi ancora classificare %s rilevamenti per completare la gestione dell'allarme."
       },
       "saveSuccessMessage": {
-        "history": "L'allarme è stato classificato correttamente",
-        "lastSequence": "L'allarme è stato confermato correttamente.",
-        "multipleSequences": "Il rilevamento è classificato, gestisci gli altri rilevamenti per confermare l'allarme."
+        "history": "L'allarme è stato classificato con successo",
+        "lastSequence": "L'allarme è stato contrassegnato come gestito.",
+        "multipleSequences": "Il rilevamento è classificato, classifica gli altri rilevamenti per completare la gestione dell'allarme."
       },
       "saveErrorMessage": "Si è verificato un errore, riprova"
     },
@@ -152,7 +152,7 @@
       "title": "Gestisci maschere di occlusione",
       "loading": "Caricamento dati del rilevamento...",
       "confirmZoneText": "Conferma la zona di occlusione",
-      "explanationText": "Le maschere di occlusione nascondono le zone che generano falsi allarmi ricorrenti. La zona verde è la nuova maschera proposta. Le zone rosse sono le maschere esistenti.",
+      "explanationText": "Le maschere di occlusione nascondono le zone che generano falsi positivi ricorrenti. La zona verde è la nuova maschera proposta. Le zone rosse sono le maschere esistenti.",
       "confirmButton": "Conferma selezione",
       "deleteAllButton": "Elimina zone di occlusione",
       "cancelButton": "Annulla",
@@ -197,7 +197,7 @@
       "loadingMessage": "Caricamento della diretta..."
     },
     "errorNoStreaming": "Si è verificato un problema da parte nostra. Riprova più tardi.",
-    "errorTmpMediaMtx": "Flusso video interrotto. Attendere.",
+    "errorTmpMediaMtx": "Flusso video interrotto. Attendi.",
     "errorInteruptedMediaMtx": "Flusso video interrotto.",
     "errorFinalMediaMtx": "Il flusso video non è riuscito. Riprova più tardi.",
     "loadingVideo": "Caricamento video...",
