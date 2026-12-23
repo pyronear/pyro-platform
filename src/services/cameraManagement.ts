@@ -27,7 +27,14 @@ const managedCameraSchema = z.object({
   marca: z.nullable(z.string()),
   tipo: z.nullable(z.string()),
   indirizzo: z.nullable(z.string()),
-  pose: z.number(),
+  pose: z.array(
+    z.object({
+      id: z.number(),
+      preset: z.nullable(z.number()),
+      azimut: z.number(),
+      errore: z.nullable(z.number()),
+    })
+  ),
   ultimo_contatto: z.nullable(z.string()),
 });
 export type ManagedCamera = z.infer<typeof managedCameraSchema>;
@@ -85,6 +92,12 @@ const KNOWN_ERRORS = [
   'credenziali_errate',
   'indirizzo_non_raggiungibile',
   'non_riconosciuta',
+  'non_trovata',
+  'foto_non_disponibile',
+  'terreno_non_disponibile',
+  'token_non_valido',
+  'telegram_non_inviato',
+  'destinatario_sconosciuto',
   'indirizzo_gia_usato',
   'nome_gia_usato',
   'indirizzo_non_valido',
@@ -104,8 +117,8 @@ const toManagementError = (error: unknown): CameraManagementError => {
   return new CameraManagementError('generico');
 };
 
-const call = async (
-  method: 'get' | 'post' | 'delete',
+export const callManagement = async (
+  method: 'get' | 'post' | 'put' | 'delete',
   path: string,
   data?: unknown
 ): Promise<unknown> => {
@@ -124,22 +137,25 @@ const call = async (
 };
 
 export const getManagedCameras = async () =>
-  z.array(managedCameraSchema).parse(await call('get', '/telecamere'));
+  z
+    .array(managedCameraSchema)
+    .parse(await callManagement('get', '/telecamere'));
 
 export const testCamera = async (connection: CameraConnection) =>
-  testResultSchema.parse(await call('post', '/prova', connection));
+  testResultSchema.parse(await callManagement('post', '/prova', connection));
 
 export const detectCamera = async (
   connection: Pick<
     CameraConnection,
     'indirizzo' | 'porta' | 'utente' | 'password'
   >
-) => detectionSchema.parse(await call('post', '/riconosci', connection));
+) =>
+  detectionSchema.parse(await callManagement('post', '/riconosci', connection));
 
 export const addCamera = async (camera: NewCamera) => {
-  await call('post', '/telecamere', camera);
+  await callManagement('post', '/telecamere', camera);
 };
 
 export const removeCamera = async (id: number) => {
-  await call('delete', `/telecamere/${id.toString()}`);
+  await callManagement('delete', `/telecamere/${id.toString()}`);
 };

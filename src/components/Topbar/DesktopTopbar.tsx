@@ -47,10 +47,13 @@ export const DesktopTopbar = () => {
                   <NavigationLink path="/dashboard" label={t('dashboard')} />
                   <NavigationLink path="/history" label={t('history')} />
                   {profil === 'admin' && (
-                    <NavigationLink
-                      path="/camera-management"
-                      label={t('cameraManagement')}
-                    />
+                    <>
+                      <NavigationLink
+                        path="/camera-management"
+                        label={t('cameraManagement')}
+                      />
+                      <NavigationLink path="/telegram" label="Telegram" />
+                    </>
                   )}
                 </Stack>
               )}

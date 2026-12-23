@@ -22,22 +22,28 @@ import {
 } from '@/services/cameraManagement';
 import { useTranslationPrefix } from '@/utils/useTranslationPrefix';
 
+import { CalibrationDialog } from './CalibrationDialog';
+
 interface ManagedCameraListProps {
   cameras: ManagedCamera[];
-  onRemoved: () => void;
+  onChanged: () => void;
 }
 
 export const ManagedCameraList = ({
   cameras,
-  onRemoved,
+  onChanged,
 }: ManagedCameraListProps) => {
   const { t } = useTranslationPrefix('cameraManagement');
   const [toRemove, setToRemove] = useState<ManagedCamera | null>(null);
+  const [toCalibrate, setToCalibrate] = useState<{
+    camera: ManagedCamera;
+    pose: ManagedCamera['pose'][number];
+  } | null>(null);
   const remove = useMutation({
     mutationFn: removeCamera,
     onSuccess: () => {
       setToRemove(null);
-      onRemoved();
+      onChanged();
     },
   });
   const close = () => {
@@ -72,13 +78,30 @@ export const ManagedCameraList = ({
                   : t('notManaged')}
               </Typography>
               <Typography variant="caption" component="p">
-                {t('positions')}: {camera.pose} · {t('lastContact')}:{' '}
+                {t('positions')}: {camera.pose.length} · {t('lastContact')}:{' '}
                 {camera.ultimo_contatto
                   ? DateTime.fromISO(camera.ultimo_contatto, { zone: 'utc' })
                       .toLocal()
                       .toFormat('dd/MM/yyyy HH:mm')
                   : t('never')}
               </Typography>
+              {camera.marca &&
+                camera.pose.map((pose) => (
+                  <Button
+                    key={pose.id}
+                    size="small"
+                    onClick={() => {
+                      setToCalibrate({ camera, pose });
+                    }}
+                  >
+                    {t('calibration.open')}
+                    {camera.pose.length > 1 && ` ${String(pose.preset ?? '')}`}
+                    {' · '}
+                    {pose.errore === null
+                      ? t('calibration.missing')
+                      : `±${pose.errore.toString()}°`}
+                  </Button>
+                ))}
             </div>
             <Button
               color="error"
@@ -91,6 +114,16 @@ export const ManagedCameraList = ({
           </Stack>
         ))}
       </Stack>
+      {toCalibrate && (
+        <CalibrationDialog
+          camera={toCalibrate.camera}
+          pose={toCalibrate.pose}
+          onClose={() => {
+            setToCalibrate(null);
+          }}
+          onSaved={onChanged}
+        />
+      )}
       <Dialog open={toRemove !== null} onClose={close}>
         <DialogTitle>
           {t('removeTitle', { name: toRemove?.nome ?? '' })}
