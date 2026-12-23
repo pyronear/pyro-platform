@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+export const SUPPORTED_LOCALES = ['en', 'fr', 'es', 'de'] as const;
+
+export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
+
 export const BASE_LAYERS = ['osm', 'ign', 'satellite', 'topo_ign'] as const;
 
 export type BaseLayerType = (typeof BASE_LAYERS)[number];
@@ -20,7 +24,7 @@ export const DEFAULT_MAP_OVERLAYS: MapOverlays = {
 };
 
 export const UserPreferencesSchema = z.object({
-  language: z.enum(['en', 'es', 'fr']),
+  language: z.enum(SUPPORTED_LOCALES),
   map: z.object({
     baseLayer: z.enum(BASE_LAYERS),
     // Preferences stored before overlays existed have no `overlays` key: they
