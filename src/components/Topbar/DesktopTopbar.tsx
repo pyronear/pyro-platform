@@ -13,7 +13,7 @@ import { useAlertsMenuBadge } from './useAlertsMenuBadge';
 
 export const DesktopTopbar = () => {
   const { t } = useTranslationPrefix('pages');
-  const { token } = useAuth();
+  const { token, profil } = useAuth();
   const isLoggedIn = !!token;
   const unlabelledAlertsCount = useAlertsMenuBadge(isLoggedIn);
   const alertsBadgeLabel =
@@ -46,6 +46,12 @@ export const DesktopTopbar = () => {
                   />
                   <NavigationLink path="/dashboard" label={t('dashboard')} />
                   <NavigationLink path="/history" label={t('history')} />
+                  {profil === 'admin' && (
+                    <NavigationLink
+                      path="/camera-management"
+                      label={t('cameraManagement')}
+                    />
+                  )}
                 </Stack>
               )}
             </Stack>
