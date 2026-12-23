@@ -12,6 +12,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
 import { AlertPage } from '@/pages/AlertPage';
 import { AlertsPage } from '@/pages/AlertsPage';
+import { CameraManagementPage } from '@/pages/CameraManagementPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { ErrorPage } from '@/pages/ErrorPage';
 import { HistoryPage } from '@/pages/HistoryPage';
@@ -57,6 +58,10 @@ const App = () => {
                           element={<LivestreamingPage />}
                         />
                         <Route path="/history" element={<HistoryPage />} />
+                        <Route
+                          path="/camera-management"
+                          element={<CameraManagementPage />}
+                        />
                       </Route>
                       <Route path="*" element={<ErrorPage is404 />} />
                     </Route>
