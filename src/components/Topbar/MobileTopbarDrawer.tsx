@@ -1,6 +1,7 @@
 import { Box, Divider, Drawer, List, ListItem, Stack } from '@mui/material';
 
 import logo from '@/assets/logo.svg';
+import { useAuth } from '@/context/useAuth';
 
 import { useTranslationPrefix } from '../../utils/useTranslationPrefix';
 import { LogoutButton } from '../Login/LogoutButton';
@@ -19,6 +20,7 @@ export const MobileTopbarDrawer = ({
   handleClose,
 }: MobileTopbarDrawerProps) => {
   const { t } = useTranslationPrefix('pages');
+  const { profil } = useAuth();
   const alertsBadgeLabel =
     unlabelledAlertsCount > 0
       ? t('unlabeledAlertsBadge', { count: unlabelledAlertsCount })
@@ -50,6 +52,19 @@ export const MobileTopbarDrawer = ({
             <ListItem>
               <NavigationLink path="/history" label={t('history')} />
             </ListItem>
+            {profil === 'admin' && (
+              <>
+                <ListItem>
+                  <NavigationLink
+                    path="/camera-management"
+                    label={t('cameraManagement')}
+                  />
+                </ListItem>
+                <ListItem>
+                  <NavigationLink path="/telegram" label="Telegram" />
+                </ListItem>
+              </>
+            )}
           </List>
         </Box>
         <Stack p={2} spacing={4}>
