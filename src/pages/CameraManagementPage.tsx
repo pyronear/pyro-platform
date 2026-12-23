@@ -39,7 +39,7 @@ const CameraManagement = () => {
             )}
           </Alert>
         )}
-        {data && <ManagedCameraList cameras={data} onRemoved={refresh} />}
+        {data && <ManagedCameraList cameras={data} onChanged={refresh} />}
         <AddCameraForm onAdded={refresh} />
       </Stack>
     </Box>

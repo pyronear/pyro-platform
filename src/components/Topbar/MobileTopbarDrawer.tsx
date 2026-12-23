@@ -53,12 +53,17 @@ export const MobileTopbarDrawer = ({
               <NavigationLink path="/history" label={t('history')} />
             </ListItem>
             {profil === 'admin' && (
-              <ListItem>
-                <NavigationLink
-                  path="/camera-management"
-                  label={t('cameraManagement')}
-                />
-              </ListItem>
+              <>
+                <ListItem>
+                  <NavigationLink
+                    path="/camera-management"
+                    label={t('cameraManagement')}
+                  />
+                </ListItem>
+                <ListItem>
+                  <NavigationLink path="/telegram" label="Telegram" />
+                </ListItem>
+              </>
             )}
           </List>
         </Box>

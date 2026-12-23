@@ -18,6 +18,7 @@ import { ErrorPage } from '@/pages/ErrorPage';
 import { HistoryPage } from '@/pages/HistoryPage';
 import LivestreamingPage from '@/pages/LivestreamingPage.tsx';
 import { LoginPage } from '@/pages/LoginPage';
+import { TelegramPage } from '@/pages/TelegramPage';
 
 import { AlertSoundMonitor } from './components/Alerts/AlertsSound/AlertSoundMonitor';
 import ProtectedRoute from './components/Login/ProtectedRoute';
@@ -62,6 +63,7 @@ const App = () => {
                           path="/camera-management"
                           element={<CameraManagementPage />}
                         />
+                        <Route path="/telegram" element={<TelegramPage />} />
                       </Route>
                       <Route path="*" element={<ErrorPage is404 />} />
                     </Route>
