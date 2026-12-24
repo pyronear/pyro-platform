@@ -160,6 +160,12 @@
       "detectionImageAlt": "Detection",
       "deleting": "Deleting...",
       "adding": "Adding..."
+    },
+    "maskSuggestion": {
+      "title": "Hide this area?",
+      "message": "Does this smoke come back often? Hide this area so you are not alerted for it again.",
+      "laterButton": "Later",
+      "addMaskButton": "Add a mask"
     }
   },
   "history": {

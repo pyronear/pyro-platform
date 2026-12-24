@@ -31,4 +31,6 @@ window.AppConfig = {
 
   // Feature flags
   FEATURE_DISPLAY_OTHER_BBOXES: false,
+  // After a "smoke unrelated to a fire" acknowledgment, offer to add an occlusion mask (issue #328, V1).
+  FEATURE_SUGGEST_MASK_AFTER_ACK: false,
 };
