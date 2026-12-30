@@ -223,6 +223,11 @@
     "baseLayer": "Mappa di base",
     "overlays": "Sovrapposizioni",
     "dfciGrid": "Griglia DFCI",
-    "onfForest": "Particelle forestali ONF"
+    "onfForest": "Particelle forestali ONF",
+    "bdForest": "Tipologie forestali (Francia)",
+    "bdForestLegend": "Tipologie forestali",
+    "bdForestDataAge": "Dati 2006–2019: tipo di vegetazione",
+    "showLegend": "Mostra legenda",
+    "hideLegend": "Nascondi legenda"
   }
 }
