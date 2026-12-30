@@ -161,6 +161,12 @@
       "detectionImageAlt": "Erkennung",
       "deleting": "Wird gelöscht...",
       "adding": "Wird hinzugefügt..."
+    },
+    "maskSuggestion": {
+      "title": "Diesen Bereich ausblenden?",
+      "message": "Tritt dieser Rauch häufig auf? Blenden Sie diesen Bereich aus, damit Sie dafür keinen Alarm mehr erhalten.",
+      "laterButton": "Später",
+      "addMaskButton": "Maske hinzufügen"
     }
   },
   "history": {

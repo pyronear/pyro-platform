@@ -26,6 +26,9 @@ export interface AppConfigType {
 
   /** Display the non-selected detections of a frame as dashed boxes. */
   readonly FEATURE_DISPLAY_OTHER_BBOXES: boolean;
+
+  /** After a "smoke unrelated to a fire" acknowledgment, offer to add an occlusion mask. */
+  readonly FEATURE_SUGGEST_MASK_AFTER_ACK: boolean;
 }
 
 export class AppConfig {
@@ -81,6 +84,9 @@ export class AppConfig {
       FEATURE_DISPLAY_OTHER_BBOXES:
         // @ts-expect-error config is fetched from a JS file
         window.AppConfig?.FEATURE_DISPLAY_OTHER_BBOXES ?? false,
+      FEATURE_SUGGEST_MASK_AFTER_ACK:
+        // @ts-expect-error config is fetched from a JS file
+        window.AppConfig?.FEATURE_SUGGEST_MASK_AFTER_ACK ?? false,
     };
   }
 }

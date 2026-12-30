@@ -1,5 +1,6 @@
 import { type ReactNode, useMemo, useState } from 'react';
 
+import { useMaskSuggestion } from '@/context/useMaskSuggestion';
 import { labelBySequenceId } from '@/services/alerts';
 import type { SequenceWithCameraInfoType } from '@/utils/alerts';
 import { useTranslationPrefix } from '@/utils/useTranslationPrefix';
@@ -26,6 +27,7 @@ export const SequenceLabelContainer = ({
   const [openModal, setOpenModal] = useState(false);
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [isCallSuccessful, setCallSuccessful] = useState<boolean | null>(null);
+  const { suggestMask } = useMaskSuggestion();
 
   const handleOpen = () => setOpenModal(true);
 
@@ -37,6 +39,10 @@ export const SequenceLabelContainer = ({
         setCallSuccessful(true);
         invalidateAndRefreshData();
         setOpenModal(false);
+        // The user just decided this smoke does not matter: best moment to offer a mask
+        if (isWildfire === 'other_smoke') {
+          suggestMask(sequence);
+        }
       })
       .catch(() => {
         setCallSuccessful(false);

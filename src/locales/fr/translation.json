@@ -160,6 +160,12 @@
       "detectionImageAlt": "Détection",
       "deleting": "Suppression...",
       "adding": "Ajout..."
+    },
+    "maskSuggestion": {
+      "title": "Masquer cette zone ?",
+      "message": "Cette fumée revient souvent ? Masquez cette zone pour ne plus recevoir d'alerte à cet endroit.",
+      "laterButton": "Plus tard",
+      "addMaskButton": "Ajouter un masque"
     }
   },
   "history": {

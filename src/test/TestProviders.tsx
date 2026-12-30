@@ -4,6 +4,7 @@ import React from 'react';
 import { BrowserRouter } from 'react-router';
 
 import { AuthProvider } from '../context/AuthProvider';
+import { MaskSuggestionProvider } from '../context/MaskSuggestionProvider';
 import { PreferencesProvider } from '../context/PreferencesProvider';
 import { theme } from '../theme';
 
@@ -25,7 +26,9 @@ const TestProviders = ({ children }: ProvidersProps) => {
       <AuthProvider>
         <PreferencesProvider>
           <BrowserRouter>
-            <ThemeProvider theme={theme}>{children}</ThemeProvider>
+            <ThemeProvider theme={theme}>
+              <MaskSuggestionProvider>{children}</MaskSuggestionProvider>
+            </ThemeProvider>
           </BrowserRouter>
         </PreferencesProvider>
       </AuthProvider>

@@ -23,6 +23,7 @@ import ProtectedRoute from './components/Login/ProtectedRoute';
 import { Topbar } from './components/Topbar/Topbar';
 import { AuthProvider } from './context/AuthProvider';
 import { DateLocalizationProvider } from './context/DateLocalizationProvider';
+import { MaskSuggestionProvider } from './context/MaskSuggestionProvider';
 import { PreferencesProvider } from './context/PreferencesProvider';
 
 export const DEFAULT_ROUTE = '/alerts';
@@ -35,35 +36,46 @@ const App = () => {
         <PreferencesProvider>
           <AlertSoundMonitor />
           <DateLocalizationProvider>
-            <BrowserRouter>
-              <Stack height={'100vh'}>
-                <Topbar />
-                <Stack overflow={'hidden'} flexGrow={1}>
-                  <Routes>
-                    <Route errorElement={<ErrorPage />}>
-                      <Route index element={<Navigate to={DEFAULT_ROUTE} />} />
-                      <Route path="/login" element={<LoginPage />} />
-                      {/* Routes under this cannot be accessed without being logged in */}
-                      <Route element={<ProtectedRoute />}>
-                        <Route path="/alerts" element={<AlertsPage />} />
+            <MaskSuggestionProvider>
+              <BrowserRouter>
+                <Stack height={'100vh'}>
+                  <Topbar />
+                  <Stack overflow={'hidden'} flexGrow={1}>
+                    <Routes>
+                      <Route errorElement={<ErrorPage />}>
                         <Route
-                          path="/alerts/livestreaming/:cameraName/alert/:alertId"
-                          element={<LivestreamingPage />}
+                          index
+                          element={<Navigate to={DEFAULT_ROUTE} />}
                         />
-                        <Route path="/alert/:alertId" element={<AlertPage />} />
-                        <Route path="/dashboard" element={<DashboardPage />} />
-                        <Route
-                          path="/dashboard/livestreaming/:cameraName"
-                          element={<LivestreamingPage />}
-                        />
-                        <Route path="/history" element={<HistoryPage />} />
+                        <Route path="/login" element={<LoginPage />} />
+                        {/* Routes under this cannot be accessed without being logged in */}
+                        <Route element={<ProtectedRoute />}>
+                          <Route path="/alerts" element={<AlertsPage />} />
+                          <Route
+                            path="/alerts/livestreaming/:cameraName/alert/:alertId"
+                            element={<LivestreamingPage />}
+                          />
+                          <Route
+                            path="/alert/:alertId"
+                            element={<AlertPage />}
+                          />
+                          <Route
+                            path="/dashboard"
+                            element={<DashboardPage />}
+                          />
+                          <Route
+                            path="/dashboard/livestreaming/:cameraName"
+                            element={<LivestreamingPage />}
+                          />
+                          <Route path="/history" element={<HistoryPage />} />
+                        </Route>
+                        <Route path="*" element={<ErrorPage is404 />} />
                       </Route>
-                      <Route path="*" element={<ErrorPage is404 />} />
-                    </Route>
-                  </Routes>
+                    </Routes>
+                  </Stack>
                 </Stack>
-              </Stack>
-            </BrowserRouter>
+              </BrowserRouter>
+            </MaskSuggestionProvider>
           </DateLocalizationProvider>
         </PreferencesProvider>
       </AuthProvider>
