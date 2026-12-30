@@ -1,3 +1,4 @@
+import merge from 'lodash/merge';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -8,7 +9,11 @@ import {
 } from '@/services/preferences';
 import { getInitialPreferences } from '@/utils/preferences';
 
-import { PreferencesContext, type UserPreferences } from './PreferencesContext';
+import {
+  PreferencesContext,
+  type PreferencesUpdate,
+  type UserPreferences,
+} from './PreferencesContext';
 
 export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -21,9 +26,9 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({
   const [preferences, setPreferences] =
     useState<UserPreferences>(initialPreferences);
 
-  const updatePreferences = useCallback((partial: Partial<UserPreferences>) => {
+  const updatePreferences = useCallback((partial: PreferencesUpdate) => {
     setPreferences((prev) => {
-      const updated = { ...prev, ...partial } as UserPreferencesDto;
+      const updated = merge({}, prev, partial) as UserPreferencesDto;
       setUserPreferences(updated);
       return updated;
     });
