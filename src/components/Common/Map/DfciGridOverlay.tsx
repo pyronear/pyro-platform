@@ -14,6 +14,7 @@ export const DfciGridOverlay = ({ visible }: DfciGridOverlayProps) => {
       url={DFCI_LAYER_CONFIG.url}
       attribution={DFCI_LAYER_CONFIG.attribution}
       opacity={0.7}
+      zIndex={2}
     />
   );
 };
