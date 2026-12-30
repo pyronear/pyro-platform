@@ -13,6 +13,7 @@ import {
   MapLayerControl,
 } from './MapLayerControl';
 import { OnfForestOverlay } from './OnfForestOverlay';
+import { OrthoPhotoDate } from './OrthoPhotoDate';
 
 interface CameraMapProps {
   children: React.ReactNode;
@@ -91,7 +92,7 @@ export const TemplateMap = ({
   showLayerControl = false,
   layerControlButtonSize,
 }: CameraMapProps) => {
-  const { baseTileConfig, overlays } = useMapLayers();
+  const { baseLayer, baseTileConfig, overlays } = useMapLayers();
 
   return (
     <Box sx={{ position: 'relative', height, minHeight, width: '100%' }}>
@@ -116,6 +117,8 @@ export const TemplateMap = ({
           maxNativeZoom={baseTileConfig.maxNativeZoom}
         />
         <MapSizeInvalidator />
+
+        {baseLayer === 'ortho_ign' && <OrthoPhotoDate />}
 
         {children}
 
