@@ -6,6 +6,7 @@ import translationDE from './locales/de/translation.json';
 import translationEN from './locales/en/translation.json';
 import translationES from './locales/es/translation.json';
 import translationFR from './locales/fr/translation.json';
+import translationIT from './locales/it/translation.json';
 import {
   SUPPORTED_LOCALES,
   type SupportedLocale,
