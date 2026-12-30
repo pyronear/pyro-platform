@@ -196,8 +196,6 @@
       "interruptedMessage": "Levée de doute interrompue",
       "loadingMessage": "Levée de doute en chargement..."
     },
-    "buttonClose": "Fermer la levée de doute",
-    "alertMessage": "Levée de doute en cours: détection inactive depuis {{timeSpent}}",
     "errorNoStreaming": "Une erreur inattendue est survenue. Veuillez réessayer plus tard.",
     "errorTmpMediaMtx": "Flux vidéo interrompu. Veuillez patienter.",
     "errorInteruptedMediaMtx": "Flux vidéo interrompu.",
