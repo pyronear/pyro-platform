@@ -73,6 +73,7 @@
     "errorFetchSequencesMessage": "Auf unserer Seite ist etwas schief gelaufen. Bitte versuchen Sie es später erneut.",
     "titleSectionCamera": "Kamera:",
     "buttonChangeSequence": "Kamera wechseln",
+    "titleButtonBackAlt": "Zurück zur Alarmliste",
     "defaultCameraName": "Unbekannte Kamera",
     "buttonImageDownload": "Herunterladen",
     "buttonImageDownloadOne": "Aktuelles Bild herunterladen",
@@ -93,7 +94,6 @@
     "buttonHideCrop": "Nahaufnahme verbergen",
     "errorFetchImagesMessage": "Auf unserer Seite ist etwas schief gelaufen. Bitte versuchen Sie es später erneut.",
     "titleDetails": "Informationen zum Alarm",
-    "titleButtonBackAlt": "Zurück zur Alarmliste",
     "subtitleDate": "Datum & Uhrzeit",
     "subtitleAzimuth": "Azimut",
     "subtitleCameraLocalisation": "Kamerastandort",
@@ -117,7 +117,6 @@
       "buttonBlinkingView": "Zur Blinkanzeige wechseln",
       "iconCloseAlt": "Blinkanzeige verlassen"
     },
-    "buttonBlinkingView": "Zur Blinkanzeige wechseln",
     "mapElevation": "Höhe",
     "mapAngleOfView": "Blickwinkel",
     "time": {
@@ -215,8 +214,22 @@
     "mapOsm": "OpenStreetMap",
     "mapIgn": "IGN (France)",
     "mapTopoIgn": "IGN Topo (France)",
+    "mapOrthoIgn": "IGN Luftbild (Frankreich)",
     "mapSatellite": "Satellit",
     "enableAudioAlerts": "Audio-Warnungen aktivieren",
     "userGuide": "Benutzerhandbuch"
+  },
+  "map": {
+    "layerControl": "Kartenebenen",
+    "orthoPhotoDate": "Foto aufgenommen am: {{date}}",
+    "baseLayer": "Basisebene",
+    "overlays": "Überlagerungen",
+    "dfciGrid": "DFCI-Gitter",
+    "onfForest": "ONF-Waldparzellen",
+    "bdForest": "Waldtypen (Frankreich)",
+    "bdForestLegend": "Waldtypen",
+    "bdForestDataAge": "Daten von 2006–2019: Vegetationstyp",
+    "showLegend": "Legende anzeigen",
+    "hideLegend": "Legende ausblenden"
   }
 }
