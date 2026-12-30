@@ -13,6 +13,18 @@ import fr from '@/assets/languages/fr.svg';
 import gb from '@/assets/languages/gb.svg';
 import it from '@/assets/languages/it.svg';
 import { usePreferences } from '@/context/usePreferences';
+import {
+  SUPPORTED_LOCALES,
+  type SupportedLocale,
+} from '@/services/preferences';
+
+const LANGUAGE_OPTIONS = {
+  en: { label: 'ENGLISH', icon: gb },
+  fr: { label: 'FRANÇAIS', icon: fr },
+  es: { label: 'ESPAÑOL', icon: es },
+  de: { label: 'DEUTSCH', icon: de },
+  it: { label: 'ITALIANO', icon: it },
+} satisfies Record<SupportedLocale, { label: string; icon: string }>;
 
 const LanguageSwitcher: React.FC = () => {
   const { preferences, updatePreferences } = usePreferences();
@@ -33,21 +45,11 @@ const LanguageSwitcher: React.FC = () => {
           height: '30px',
         })}
       >
-        <MenuItem value="en">
-          <StackLanguage label="ENGLISH" icon={gb} />
-        </MenuItem>
-        <MenuItem value="fr">
-          <StackLanguage label="FRANÇAIS" icon={fr} />
-        </MenuItem>
-        <MenuItem value="es">
-          <StackLanguage label="ESPAÑOL" icon={es} />
-        </MenuItem>
-        <MenuItem value="de">
-          <StackLanguage label="DEUTSCH" icon={de} />
-        </MenuItem>
-        <MenuItem value="it">
-          <StackLanguage label="ITALIANO" icon={it} />
-        </MenuItem>
+        {SUPPORTED_LOCALES.map((locale) => (
+          <MenuItem key={locale} value={locale}>
+            <StackLanguage {...LANGUAGE_OPTIONS[locale]} />
+          </MenuItem>
+        ))}
       </Select>
     </FormControl>
   );

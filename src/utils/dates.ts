@@ -78,6 +78,7 @@ export const getLocalizedDateFormat = (locale: string) => {
     case 'fr':
     case 'es':
     case 'it':
+    case 'de':
       return 'dd/MM/yyyy';
     case 'en':
     default:
