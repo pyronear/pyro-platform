@@ -11,6 +11,7 @@ import de from '@/assets/languages/de.svg';
 import es from '@/assets/languages/es.svg';
 import fr from '@/assets/languages/fr.svg';
 import gb from '@/assets/languages/gb.svg';
+import it from '@/assets/languages/it.svg';
 import { usePreferences } from '@/context/usePreferences';
 import {
   SUPPORTED_LOCALES,
@@ -22,6 +23,7 @@ const LANGUAGE_OPTIONS = {
   fr: { label: 'FRANÇAIS', icon: fr },
   es: { label: 'ESPAÑOL', icon: es },
   de: { label: 'DEUTSCH', icon: de },
+  it: { label: 'ITALIANO', icon: it },
 } satisfies Record<SupportedLocale, { label: string; icon: string }>;
 
 const LanguageSwitcher: React.FC = () => {

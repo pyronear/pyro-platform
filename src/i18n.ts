@@ -16,6 +16,7 @@ const resources = {
   fr: { translation: translationFR },
   es: { translation: translationES },
   de: { translation: translationDE },
+  it: { translation: translationIT },
 } satisfies Record<SupportedLocale, { translation: ResourceLanguage }>;
 
 void i18n.use(LanguageDetector).use(initReactI18next).init({
