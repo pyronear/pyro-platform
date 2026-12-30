@@ -1,6 +1,7 @@
 // Source : https://github.com/bluenviron/mediamtx/blob/v1.15.0/internal/servers/webrtc/reader.js
 // Update : Add restartNb and add limit RETRY_NB_MAX
 // Update : separate constructor and start method
+// Update : reset the retry count once the peer connection is connected
 /**
  * @callback OnError
  * @param {string} err - error.
@@ -26,7 +27,9 @@
  */
 
 const RETRY_PAUSE_IN_MS = 1000;
-const RETRY_NB_MAX = 20;
+// The reader starts with the stream command: the device may need more than
+// 20 s to publish (focus cancel, previous stream to stop, slow uplink)
+const RETRY_NB_MAX = 45;
 
 /** WebRTC/WHEP reader. */
 export class MediaMTXWebRTCReader {
@@ -626,6 +629,12 @@ export class MediaMTXWebRTCReader {
   #onConnectionState() {
     if (this.state !== 'running') {
       return;
+    }
+
+    if (this.pc.connectionState === 'connected') {
+      // Media flows again: a later cut gets the full number of retries.
+      // Not done on track, which fires before the connection succeeds
+      this.retryConnectNb = 0;
     }
 
     // "closed" can arrive before "failed" and without
