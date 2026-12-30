@@ -1,18 +1,7 @@
 {
   "login": {
-    "button": "Accedi",
-    "title": "Accesso",
-    "username": "Nome utente",
-    "password": "Password",
-    "showPassword": "Mostra password",
-    "hidePassword": "Nascondi password",
-    "logout": "Esci",
-    "errors": {
-      "INVALID_CREDENTIALS": "Nome utente o password non validi.",
-      "SERVER_ERROR": "Si è verificato un problema da parte nostra. Riprova più tardi.",
-      "UNKNOWN_ERROR": "Si è verificato un errore imprevisto.",
-      "INVALID_API_RESPONSE": "La risposta di accesso non è valida."
-    }
+    "title": "Reindirizzamento in corso",
+    "logout": "Esci"
   },
   "pages": {
     "dashboard": "Pannello telecamere",
