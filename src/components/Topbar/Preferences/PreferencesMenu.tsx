@@ -139,7 +139,7 @@ export const PreferencesMenu: React.FC<PreferencesMenuProps> = ({
             <>
               <Divider />
               <Button
-                onClick={() => void auth.signoutSilent()}
+                onClick={() => void auth.signoutRedirect()}
                 variant="contained"
                 color="error"
                 startIcon={<LogoutIcon />}

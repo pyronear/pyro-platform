@@ -20,6 +20,7 @@ const oidcConfig = (locale: string): AuthProviderProps => {
     authority: appConfig.getConfig().KEYCLOAK_URL,
     client_id: appConfig.getConfig().KEYCLOAK_CLIENT_ID,
     redirect_uri: appConfig.getConfig().KEYCLOAK_REDIRECT_URI,
+    post_logout_redirect_uri: appConfig.getConfig().KEYCLOAK_REDIRECT_URI,
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     onSigninCallback: (_user: User | undefined): void => {
       // Delete unwanted params in url (prevents dysfunction in react router)

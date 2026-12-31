@@ -10,7 +10,7 @@ export const LogoutButton = () => {
 
   return (
     <Button
-      onClick={() => void auth.signoutSilent()}
+      onClick={() => void auth.signoutRedirect()}
       variant="contained"
       color="error"
       startIcon={<LogoutIcon />}

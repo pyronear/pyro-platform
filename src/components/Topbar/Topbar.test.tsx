@@ -1,5 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { DateTime } from 'luxon';
+import { UserManager } from 'oidc-client-ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AlertTypeApi } from '../../services/alerts';
@@ -92,6 +93,27 @@ describe('Topbar', () => {
     }
 
     expect(screen.getByRole('menu')).toBeInTheDocument();
+  });
+
+  it.each([
+    { device: 'desktop', isMobile: false },
+    { device: 'mobile', isMobile: true },
+  ])('logs out with a redirect on $device', async ({ isMobile }) => {
+    isMobileMock = isMobile;
+    const signoutRedirect = vi
+      .spyOn(UserManager.prototype, 'signoutRedirect')
+      // A real redirect leaves the page, so its promise never settles
+      .mockReturnValue(new Promise(() => undefined));
+    renderWithProviders(<Topbar />);
+
+    fireEvent.click(
+      isMobile
+        ? await screen.findByLabelText('menuLabel')
+        : await screen.findByTestId('ManageAccountsIcon')
+    );
+    fireEvent.click(await screen.findByTestId('LogoutIcon'));
+
+    expect(signoutRedirect).toHaveBeenCalledOnce();
   });
 });
 
